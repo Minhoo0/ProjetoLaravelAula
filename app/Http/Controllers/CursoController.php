@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Curso;
 use Illuminate\Http\Request;
 
 class CursoController extends Controller
@@ -27,9 +28,17 @@ class CursoController extends Controller
      */
     public function store(Request $request)
     {
-        //
-    }
+        $dados = $request->validate([
+            'nome' => ['required', 'string', 'max.255'],
+            'descricao' => ['required', 'string'],
+        ]);
 
+        Curso::create($dados);
+
+        return redirect()
+            ->route('cursos.index')
+            ->with('succes', 'Curso criado com sucesso');
+    }
     /**
      * Display the specified resource.
      */
@@ -37,13 +46,12 @@ class CursoController extends Controller
     {
         //
     }
-
     /**
      * Show the form for editing the specified resource.
      */
     public function edit(string $id)
     {
-        //
+        return view('cursos.edit', compact('curso'));
     }
 
     /**
