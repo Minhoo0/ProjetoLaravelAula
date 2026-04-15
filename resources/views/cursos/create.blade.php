@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-$section('title', 'Novo curso')
+@section('title', 'Novo curso')
 
 @section('content')
     <h1>Novo curso</h1>
